@@ -1,0 +1,100 @@
+GeneBio Quote Builder - setup
+==============================
+
+What it is
+----------
+A quote page that looks like your usual quotation. Sales reps type a product
+name or a catalog number (like P3004) and it fills in the description,
+Cat. #, size and list price straight from genebiosystems.com, then works out
+the special price, tax and total. "Print / Save as PDF" gives the finished quote.
+
+It has to live on your own website: your store's search only answers pages that
+are on genebiosystems.com. Reps don't install anything. They just open a link.
+
+
+Trying it out first (optional)
+-----------------------------
+A. Look and printing, on your own computer:
+   Double-click quote-builder.html (it came with this note). Everything works
+   except the product search: you can type, check the totals and print.
+
+B. The real product search, no Shopify login needed:
+   1. Open https://www.genebiosystems.com in Chrome, Edge or Firefox.
+   2. Press F12 (on a Mac: Cmd+Option+J in Chrome, Cmd+Option+K in Firefox)
+      and click the "Console" tab.
+   3. The first time, the browser warns you about pasting code. That warning
+      is there to stop scams. This code is from Conrad, so type
+      allow pasting
+      and press Enter.
+   4. Open test-in-browser.txt, select all, copy, paste it into the console,
+      and press Enter.
+   5. That tab turns into the quote builder, with live search. Try P3004.
+   Only your browser tab changes. Nothing on the website changes, and
+   reloading the tab brings the normal website back. Click "New quote" when
+   you're done, or your test quote will still be there when you open the
+   real page later on the same computer.
+
+C. The real product search as a page on the site, without customers seeing anything:
+   1. Shopify admin > Online Store > Themes. On your live theme click
+      "..." > Duplicate. The copy is not live.
+   2. On the copy: "..." > Edit code, then do step 3 and 4 below
+      (add the quote-builder template and paste the file in).
+   3. On the copy: "..." > Preview. Only you see this preview.
+   4. In that browser tab, go to any page you already have (your Contact page,
+      for example) and add ?view=quote-builder to the end of its address:
+        https://www.genebiosystems.com/pages/contact?view=quote-builder
+      The quote builder opens with live search. Try P3004.
+      If you see the normal page instead, add &preview_theme_id=NUMBER to the
+      address. NUMBER is the number in the Edit code page's address
+      (.../themes/NUMBER/editor).
+   When you're happy, do the steps below on your live theme and delete the copy.
+   Don't publish the copy, because it could be missing later changes to the live theme.
+
+
+Adding it to the website (about 5 minutes)
+-------------------------------------------
+1. Shopify admin > Online Store > Themes.
+2. On your live theme, click the "..." button > Edit code.
+3. In the Templates folder, add a new template:
+     type: page    format: Liquid (not JSON)    name: quote-builder
+   (The new file will be called page.quote-builder.liquid.)
+4. Delete everything in that new file, paste in the whole contents of
+   page.quote-builder.liquid (the file that came with this note), and click Save.
+5. Shopify admin > Online Store > Pages > Add page.
+     Title: Quote Builder
+     Visibility: Visible
+     Template (right side): quote-builder
+   Save. Don't add it to any menu, so customers won't come across it.
+6. Open https://www.genebiosystems.com/pages/quote-builder
+   Type P3004 in the Cat. # box and press Enter. It should fill in
+   GB-Amp 2X PCR Master mix, 50mL, with today's list price.
+
+Send that link to the reps.
+
+
+How reps use it
+---------------
+- Top bar: their initials (used in the quote number), region (used in the PDF
+  file name) and discount %. These are remembered on their computer.
+- Type in a Description or Cat. # box. Pick the product, then the size.
+  A catalog number + Enter fills the row directly.
+- The special price is the list price minus the discount. Typing a special
+  price by hand overrides it for that row.
+- "+ Note" (left of an item) adds a line under that item for notes. Its ×
+  removes it. Empty notes don't print.
+- List price, tax rate, "Other**", the terms text and the "TERMS AND
+  CONDITIONS" heading can all be edited. The terms and heading are
+  remembered for the rep's next quotes.
+- The quote saves itself in the browser, so closing the tab loses nothing.
+  "New quote" starts a blank one with the next quote letter (A, B, C... per day).
+- Print / Save as PDF. The suggested file name follows your usual pattern;
+  edit it in the "PDF name" box first if needed (e.g. add the institution).
+  In the print window, turn off "Headers and footers".
+
+
+Good to know
+------------
+- Prices come from the website as they are today. If a rep's price list
+  differs, they can type over the list price.
+- Quotes are kept only in that rep's browser on that computer.
+- If you switch to a different website theme, repeat steps 1-4 on the new one.

@@ -1,0 +1,4 @@
+# local scratch (screenshots, logs); fixtures.json is needed by tools/mock_server.py
+work/*
+!work/fixtures.json
+__pycache__/

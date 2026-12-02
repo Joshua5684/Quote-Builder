@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GeneBio Quotation</title>
+<style>
+:root {
+  --blue: #4472c4;
+  --blue-light: #d9e1f2;
+  --title: #8ea9db;
+  --ui: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: #e9ecf1; }
+body {
+  margin: 0;
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  font-size: 10pt;
+  color: #000;
+}
+a { color: #0563c1; }
+
+/* ---------- toolbar (screen only) ---------- */
+.toolbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+  padding: 8px 16px;
+  background: #fff; border-bottom: 1px solid #cfd6e2;
+  font-family: var(--ui); font-size: 13px; color: #333;
+}
+.toolbar label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.toolbar input {
+  font: inherit; padding: 4px 6px;
+  border: 1px solid #b8c2d3; border-radius: 4px; background: #fff;
+}
+#repInitials { width: 4.5em; text-transform: uppercase; }
+#region { width: 9em; }
+#discount { width: 5em; }
+.toolbar .grow { flex: 1 1 340px; }
+.toolbar .grow input { flex: 1; min-width: 0; }
+.toolbar .buttons { display: flex; gap: 8px; margin-left: auto; }
+button {
+  font: inherit; font-family: var(--ui); font-size: 13px;
+  padding: 5px 12px; cursor: pointer;
+  border: 1px solid #b8c2d3; border-radius: 4px; background: #f5f7fa; color: #222;
+}
+button:hover { background: #e9eef6; }
+button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+button.primary:hover { background: #3a64b0; }
+.banner {
+  flex-basis: 100%;
+  padding: 6px 10px; border-radius: 4px;
+  background: #fff4e5; border: 1px solid #f0b46a; color: #6b4100;
+}
+
+/* ---------- the quote sheet ---------- */
+.sheet {
+  width: 8.5in; min-height: 11in;
+  margin: 20px auto 60px; padding: 0.5in 0.65in 0.6in;
+  background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .15);
+}
+.cols { display: grid; grid-template-columns: 34.8% 35.8% 29.4%; }
+
+.top { align-items: end; }
+.logo { display: block; width: 1.95in; height: auto; }
+.top h1 {
+  margin: 0 0 4px 6px;
+  font-family: "Calibri Light", Calibri, Carlito, "Segoe UI Light", Arial, sans-serif;
+  font-weight: 300; font-size: 27pt; line-height: 1; color: var(--title);
+}
+
+.info { line-height: 0.235in; }
+.info .lbl { font-weight: bold; }
+.info .big { font-size: 10.5pt; }
+.info .small { font-size: 8.5pt; }
+
+.meta { width: 100%; border-collapse: collapse; border: 2px solid #000; align-self: start; }
+.meta th {
+  width: 34.5%; padding: 0 4px; text-align: left; font-weight: normal;
+  background: var(--blue); color: #fff; border: 1px solid #000; border-right-color: #fff;
+}
+.meta td { position: relative; padding: 0 4px; text-align: center; border: 1px solid #000; height: 0.235in; }
+.meta input { width: 100%; border: 0; padding: 0; background: transparent; font: inherit; text-align: center; }
+.meta .date-cell { cursor: pointer; }
+.meta input[type="date"] {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: pointer;
+}
+
+.parties { display: grid; grid-template-columns: 70.6% 29.4%; margin-top: 4px; line-height: 0.225in; }
+.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 0.225in; padding: 0 3px;
+  background: var(--blue); color: #fff; font-weight: bold;
+}
+.bill .bar { width: 49%; }
+.ship .addr-input { width: 100%; }
+.bar-btn {
+  padding: 0 6px; font-size: 11px; line-height: 1.4;
+  background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .6);
+}
+.bar-btn:hover { background: rgba(255, 255, 255, .15); }
+.addr-input {
+  display: block; width: 95%; margin: 2px 0 0;
+  border: 0; padding: 0 3px; resize: none; overflow: hidden;
+  font: inherit; line-height: 0.225in; background: transparent;
+}
+.addr-print { padding: 2px 3px 0; }
+.addr-print .line { min-height: 0.225in; white-space: pre-wrap; }
+
+.items {
+  width: 100%; margin-top: 4px;
+  border-collapse: collapse; border: 2px solid #000; table-layout: fixed;
+}
+.items th {
+  height: 0.42in; padding: 2px 3px;
+  background: var(--blue); color: #fff; font-weight: bold; text-align: center;
+  border: 1px solid #000; line-height: 1.15;
+}
+.items td { position: relative; height: 0.34in; padding: 0; border: 1px solid #000; vertical-align: middle; }
+.items input, .items textarea {
+  display: block; width: 100%;
+  border: 0; padding: 3px 4px; outline: none;
+  background: transparent; font: inherit; color: inherit;
+}
+.items textarea { resize: none; overflow: hidden; line-height: 1.25; }
+.c-cat textarea, .c-size textarea, .c-qty input { text-align: center; }
+.items textarea { overflow-wrap: anywhere; }
+.c-num input { text-align: right; }
+.c-sub { text-align: right; padding: 0 4px !important; }
+/* buttons in the page margins: × to the right of a row, + Note to the left */
+.row-tools { position: absolute; top: 50%; left: calc(100% + 8px); transform: translateY(-50%); display: flex; }
+.note-tools { position: absolute; top: 50%; right: calc(100% + 6px); transform: translateY(-50%); display: flex; }
+.row-del {
+  flex: none; width: 24px; height: 24px; padding: 0; line-height: 1;
+  font-size: 16px; color: #8a94a6; background: #fff; border-color: #d3d9e4; border-radius: 50%;
+}
+.row-del:hover { color: #c0392b; border-color: #c0392b; background: #fff; }
+.note-add {
+  flex: none; height: 24px; padding: 0 8px; font-size: 11px; white-space: nowrap;
+  color: #4a5568; background: #fff; border-color: #d3d9e4; border-radius: 12px;
+}
+.note-add:hover { color: var(--blue); border-color: var(--blue); background: #fff; }
+.has-note .note-add { visibility: hidden; }
+.note-row td { height: auto; border-top-style: hidden; }   /* reads as part of the item above */
+.note-row textarea { padding-top: 0; padding-bottom: 4px; }
+.spacer td { height: 0.16in; }
+.spacer .add-cell { padding: 3px 4px; }
+.add-btn { font-size: 12px; padding: 3px 10px; }
+
+.bottom { display: grid; grid-template-columns: 70.6% 29.4%; border: 2px solid #000; border-top: 0; }
+.terms { display: flex; flex-direction: column; border-right: 2px solid #000; }
+.terms .bar { width: 100%; flex: none; }
+.bar-edit { flex: 1; align-self: stretch; line-height: 0.225in; white-space: nowrap; overflow: hidden; outline: none; }
+#terms { flex: 1; padding: 0 3px 2px; font-size: 9.5pt; line-height: 0.24in; outline: none; min-height: 0.72in; }
+.totals { width: 100%; border-collapse: collapse; }
+.totals td { height: 0.24in; padding: 0 3px; }
+.totals .v { text-align: right; }
+.totals .box { padding: 1px 2px; }
+.totals .box input {
+  width: 100%; padding: 0 3px; text-align: right; font: inherit;
+  border: 1px solid #7f7f7f; box-shadow: inset 1px 1px 0 #c0c0c0; background: #fff;
+}
+.totals .grand { background: var(--blue-light); }
+.totals .hst { font-size: 7.5pt; padding-top: 2px; }
+
+/* editable fields: subtle highlight on screen */
+@media screen {
+  .manual-price .f-special { font-weight: bold; }
+  .sheet input:not([type="date"]):hover, .sheet textarea:hover, #terms:hover { background-color: #f3f6fc; }
+  .sheet input:not([type="date"]):focus, .sheet textarea:focus, #terms:focus {
+    background-color: #fff8db; box-shadow: inset 0 0 0 1px #e0c45c;
+  }
+  .bar-edit:hover { background-color: rgba(255, 255, 255, .15); }
+  .bar-edit:focus { background-color: rgba(255, 255, 255, .22); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85); }
+  .print-only { display: none !important; }
+}
+
+/* ---------- search dropdown ---------- */
+.dropdown {
+  position: absolute; z-index: 50;
+  max-height: 380px; overflow: auto; padding: 4px 0;
+  background: #fff; border: 1px solid #9fb0cc; border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(20, 40, 80, .18);
+  font-family: var(--ui); font-size: 13px; color: #1d2b45;
+}
+.dd-item { display: flex; align-items: baseline; gap: 12px; padding: 6px 10px; cursor: pointer; }
+.dd-item.sel { background: #e3ebfa; }
+.dd-title { flex: 1; font-weight: 600; }
+.dd-meta { color: #6b778c; font-size: 12px; white-space: nowrap; }
+.dd-variant { padding-left: 28px; }
+.dd-size { flex: 1; }
+.dd-sku { min-width: 7em; font-family: ui-monospace, Consolas, Menlo, monospace; color: #2f4f8f; }
+.dd-price { min-width: 6em; text-align: right; }
+.dd-tag { color: #1a7f37; font-size: 12px; white-space: nowrap; }
+.dd-status { padding: 6px 10px; color: #5c677a; font-style: italic; }
+
+/* ---------- print ---------- */
+@page { size: letter; margin: 0.45in 0.6in; }
+@media print {
+  html, body { background: #fff; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar, .dropdown, .no-print, .screen-only { display: none !important; }
+  .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  tr.is-empty { display: none; }
+  ::placeholder { color: transparent; }
+  .info, .parties, .bottom, .items tr { break-inside: avoid; }
+  .totals .box input { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <label>Rep initials <input id="repInitials" maxlength="4" autocomplete="off"></label>
+  <label>Region <input id="region" placeholder="e.g. Canada West" autocomplete="off"></label>
+  <label>Discount % <input id="discount" type="number" min="0" max="100" step="any" placeholder="0"></label>
+  <label class="grow">PDF name <input id="pdfName" autocomplete="off"></label>
+  <div class="buttons">
+    <button type="button" id="newQuote">New quote</button>
+    <button type="button" id="printBtn" class="primary">Print / Save as PDF</button>
+  </div>
+  <div id="banner" class="banner" hidden>
+    Product search only works when this page is opened from genebiosystems.com. Everything else on the quote still works.
+  </div>
+</div>
+
+<main class="sheet">
+  <header class="top cols">
+    <img class="logo" alt="GeneBio Systems, Inc." src="__LOGO_DATA_URI__" style="grid-column: 1 / 3">
+    <h1>Quotation</h1>
+  </header>
+
+  <section class="info cols">
+    <div>
+      <div class="lbl">Accounting:</div>
+      <div>3357 Petrie Way</div>
+      <div>Oakville, Ontario, Canada L6L 6V7</div>
+      <div><a href="https://www.genebiosystems.com">www.genebiosystems.com</a></div>
+      <div class="big">order@genebiosystems.com</div>
+    </div>
+    <div>
+      <div class="lbl">Head Office:</div>
+      <div class="big">5109 Harvester Rd,</div>
+      <div class="big">Unit 12B, Burlington,</div>
+      <div class="big">ON&nbsp; L7L 5Y9, Canada</div>
+      <div class="small">833-LAB-SHOP ( 1833-522 7467)</div>
+    </div>
+    <table class="meta">
+      <tr>
+        <th>DATE</th>
+        <td class="date-cell"><span id="dateText"></span><input type="date" id="date" class="no-print" aria-label="Quote date"></td>
+      </tr>
+      <tr>
+        <th>Quote #</th>
+        <td><input id="quoteNo" autocomplete="off" spellcheck="false" aria-label="Quote number"></td>
+      </tr>
+      <tr>
+        <th>Valid Until</th>
+        <td class="date-cell"><span id="validText"></span><input type="date" id="validUntil" class="no-print" aria-label="Valid until"></td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="parties">
+    <div class="bill">
+      <div class="bar">CUSTOMER-Bill to</div>
+      <textarea id="billTo" class="addr-input screen-only" rows="6" spellcheck="false"
+        placeholder="Name&#10;Street address&#10;Building / room&#10;Institution&#10;City, Province  Postal code&#10;Email"></textarea>
+      <div id="billToPrint" class="addr-print print-only"></div>
+    </div>
+    <div class="ship">
+      <div class="bar">Ship to:<button type="button" id="sameAs" class="bar-btn no-print">Same as bill to</button></div>
+      <textarea id="shipTo" class="addr-input screen-only" rows="6" spellcheck="false"
+        placeholder="ATTN&#10;Street address&#10;Building / room&#10;Institution&#10;City, Province  Postal code&#10;Email"></textarea>
+      <div id="shipToPrint" class="addr-print print-only"></div>
+    </div>
+  </section>
+
+  <table class="items">
+    <colgroup>
+      <col style="width:34.6%"><col style="width:13.9%"><col style="width:10.4%"><col style="width:11.7%">
+      <col style="width:10.1%"><col style="width:9%"><col style="width:10.3%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>DESCRIPTION</th><th>Cat. #</th><th>Size</th><th>List Price</th>
+        <th>Special Price</th><th>Quantity</th><th>Line Total</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+    <tbody>
+      <tr class="spacer">
+        <td class="add-cell"><button type="button" id="addRow" class="add-btn no-print">+ Add product</button></td>
+        <td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="bottom">
+    <div class="terms">
+      <div class="bar"><span id="termsTitle" class="bar-edit" contenteditable="true" spellcheck="false"></span></div>
+      <div id="terms" contenteditable="true" spellcheck="false"></div>
+    </div>
+    <table class="totals">
+      <colgroup><col style="width:34.5%"><col style="width:30.5%"><col style="width:35%"></colgroup>
+      <tr><td></td><td>Other**</td><td class="box"><input id="other" inputmode="decimal" aria-label="Other charges"></td></tr>
+      <tr><td></td><td>Subtotal</td><td class="v" id="tSub"></td></tr>
+      <tr><td></td><td>Tax rate</td><td class="box"><input id="taxRate" inputmode="decimal" aria-label="Tax rate"></td></tr>
+      <tr><td></td><td>Tax due</td><td class="v" id="tTax"></td></tr>
+      <tr><td></td><td>TOTAL</td><td class="v grand" id="tTotal"></td></tr>
+      <tr><td></td><td colspan="2" class="hst">HST # 828328906rt0001</td></tr>
+    </table>
+  </section>
+</main>
+
+<div id="dropdown" class="dropdown" hidden></div>
+
+<script>
+(() => {
+'use strict';
+
+// ---------------------------------------------------------------- constants
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_LONG = ['January','February','March','April','May','June','July','August',
+  'September','October','November','December'];
+const KEY_QUOTE = 'gbq.quote', KEY_SETTINGS = 'gbq.settings', KEY_COUNTER = 'gbq.counter';
+const OLD_DEFAULT_TERMS =           // first version's default, without the contact lines
+  '<div>* Shipping: 50% off FCO - Freight Charge Offset for some heavy plastics (ask for details)</div>' +
+  '<div>*Shipping Charge of $49.99 waived for reagents and equipment on orders &gt;$350</div>' +
+  '<div><b>*extended Back to the Lab Promo Pricing!</b></div>';
+const DEFAULT_TERMS = OLD_DEFAULT_TERMS +
+  '<div><i>If you have any questions, please contact</i></div>' +
+  '<div><i>[Customer Service, 1-833-LABSHOP , order@genebiosystems.com]</i></div>' +
+  '<div><i style="font-size: 10.5pt">Thank You For Your Business!</i></div>';
+const SEARCH_DELAY_MS = 350;
+const MIN_SEARCH_CHARS = 2;
+const PROVINCES = 'AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT';
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const load = (key, fallback) => {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
+  catch { return fallback; }
+};
+const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or blocked */ } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------------------------------------------------------------- dates
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const todayISO = () => iso(new Date());
+const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+function addMonth(s) {
+  const d = parseISO(s);
+  const lastDay = new Date(d.getFullYear(), d.getMonth() + 2, 0).getDate();
+  return iso(new Date(d.getFullYear(), d.getMonth() + 1, Math.min(d.getDate(), lastDay)));
+}
+const fmtShort = s => { if (!s) return ''; const d = parseISO(s); return `${d.getDate()}-${MONTHS[d.getMonth()]}-${String(d.getFullYear()).slice(-2)}`; };
+const fmtLong = s => { if (!s) return ''; const d = parseISO(s); return `${MONTHS_LONG[d.getMonth()]} ${d.getDate()} ${d.getFullYear()}`; };
+const yymmdd = s => s.slice(2, 4) + s.slice(5, 7) + s.slice(8, 10);
+
+// ---------------------------------------------------------------- numbers
+const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+const money = n => (n == null || isNaN(n)) ? '' :
+  (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = n => n == null ? '' : n.toFixed(2) + '%';
+const plain = n => n == null ? '' : String(n);
+function parseNum(s) {
+  const t = String(s ?? '').replace(/[$,%\s]/g, '');
+  if (t === '' || t === '-' || t === '.') return null;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+
+// ---------------------------------------------------------------- state
+const settings = Object.assign(
+  { initials: '', region: '', discount: 0, taxRate: 13, terms: DEFAULT_TERMS, termsTitle: 'TERMS AND CONDITIONS' },
+  load(KEY_SETTINGS, {}));
+// Earlier versions stored the old 12% default for everyone. Move those to 13% unless the
+// rep picked the rate themselves (taxRateSet is only written when they edit it).
+const oldTaxDefault = !settings.taxRateSet && settings.taxRate === 12;
+if (oldTaxDefault) settings.taxRate = 13;
+if (settings.terms === OLD_DEFAULT_TERMS) settings.terms = DEFAULT_TERMS;   // anyone who opened the first version
+const saveSettings = () => save(KEY_SETTINGS, settings);
+
+const newId = () => Math.random().toString(36).slice(2, 10);
+const blankRow = () => ({ id: newId(), desc: '', cat: '', size: '', list: null, special: null, specialManual: false, qty: 1, note: null });
+
+function letterFor(n) {            // 0 -> A, 25 -> Z, 26 -> AA
+  let s = '';
+  for (n += 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s;
+  return s;
+}
+function takeLetter(dateIso) {      // nth quote started today on this computer
+  const counter = load(KEY_COUNTER, {});
+  const key = yymmdd(dateIso);
+  const n = (counter[key] ?? -1) + 1;
+  const keep = {};                  // drop old days so this never grows
+  for (const k of Object.keys(counter).sort().slice(-30)) keep[k] = counter[k];
+  keep[key] = n;
+  save(KEY_COUNTER, keep);
+  return letterFor(n);
+}
+function emptyQuote() {
+  const date = todayISO();
+  return {
+    date, validUntil: addMonth(date), validManual: false,
+    letter: 'A', quoteNo: '', quoteNoManual: false,
+    billTo: '', shipTo: '',
+    rows: [blankRow()],
+    other: null, taxRate: settings.taxRate,
+    pdfName: '', pdfNameManual: false,
+  };
+}
+function freshQuote() {
+  const q = emptyQuote();
+  q.letter = takeLetter(q.date);
+  return q;
+}
+function restoreQuote() {
+  const saved = load(KEY_QUOTE, null);
+  if (!saved || !Array.isArray(saved.rows)) return freshQuote();
+  const q = Object.assign(emptyQuote(), saved);
+  q.rows = q.rows.map(r => Object.assign(blankRow(), r));
+  if (!q.rows.length) q.rows.push(blankRow());
+  if (oldTaxDefault && q.taxRate === 12) q.taxRate = 13;
+  return q;
+}
+let state = restoreQuote();
+
+let saveTimer = 0;
+const persist = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => save(KEY_QUOTE, state), 250); };
+window.addEventListener('beforeunload', () => save(KEY_QUOTE, state));
+
+// ---------------------------------------------------------------- derived values
+const discounted = list => list == null ? null : round2(list * (1 - (settings.discount || 0) / 100));
+const rowSubtotal = r => r.special == null ? null : round2(r.special * (r.qty || 0));
+function totals() {
+  const items = state.rows.reduce((a, r) => a + (rowSubtotal(r) || 0), 0);
+  const sub = round2(items + (state.other || 0));          // includes Other**
+  const tax = round2(sub * (state.taxRate || 0) / 100);
+  return { sub, tax, total: round2(sub + tax) };
+}
+const autoQuoteNo = () => `GBS-${(settings.initials || 'XX').toUpperCase()}-${yymmdd(state.date)}${state.letter}`;
+const cleanTitle = t => t.replace(/[™®©]/g, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+function autoPdfName() {
+  const lines = state.billTo.split('\n').map(s => s.trim()).filter(Boolean);
+  const prov = (state.billTo.match(new RegExp(`,\\s*(${PROVINCES})\\b`)) || [])[1];
+  const first = state.rows.find(r => r.desc.trim());
+  return [settings.region.trim(), prov, lines[0], first && cleanTitle(first.desc), fmtLong(state.date)]
+    .filter(Boolean).join(' - ');
+}
+const fileSafe = s => s.replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim();
+
+// ---------------------------------------------------------------- elements
+const el = {
+  initials: $('#repInitials'), region: $('#region'), discount: $('#discount'), pdfName: $('#pdfName'),
+  newQuote: $('#newQuote'), print: $('#printBtn'), banner: $('#banner'),
+  date: $('#date'), dateText: $('#dateText'), valid: $('#validUntil'), validText: $('#validText'),
+  quoteNo: $('#quoteNo'),
+  billTo: $('#billTo'), shipTo: $('#shipTo'), billPrint: $('#billToPrint'), shipPrint: $('#shipToPrint'),
+  sameAs: $('#sameAs'),
+  rows: $('#rows'), addRow: $('#addRow'), terms: $('#terms'), termsTitle: $('#termsTitle'),
+  other: $('#other'), taxRate: $('#taxRate'),
+  tSub: $('#tSub'), tTax: $('#tTax'), tTotal: $('#tTotal'),
+  dd: $('#dropdown'),
+};
+
+function setVal(input, value, force) {
+  if ((force || document.activeElement !== input) && input.value !== value) input.value = value;
+}
+function showNum(input, value, fmt, force) { setVal(input, fmt(value), force); }
+function bindNumber(input, get, set, fmt) {
+  input.addEventListener('focus', () => { input.value = plain(get()); input.select(); });
+  input.addEventListener('blur', () => { input.value = fmt(get()); });
+  input.addEventListener('input', () => set(parseNum(input.value)));
+}
+function autosize(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+
+// ---------------------------------------------------------------- rows
+const ROW_HTML =
+  '<td class="c-desc"><div class="note-tools no-print">' +
+  '<button type="button" class="note-add" title="Add a note under this item">+ Note</button></div>' +
+  '<textarea class="f-desc" rows="1" spellcheck="false" placeholder="Search description…"></textarea></td>' +
+  '<td class="c-cat"><textarea class="f-cat" rows="1" spellcheck="false" placeholder="Cat. #"></textarea></td>' +
+  '<td class="c-size"><textarea class="f-size" rows="1" spellcheck="false"></textarea></td>' +
+  '<td class="c-num"><input class="f-list" inputmode="decimal" autocomplete="off"></td>' +
+  '<td class="c-num"><input class="f-special" inputmode="decimal" autocomplete="off"></td>' +
+  '<td class="c-qty"><input class="f-qty" inputmode="numeric" autocomplete="off"></td>' +
+  '<td class="c-num c-sub"><span class="f-sub"></span><div class="row-tools no-print">' +
+  '<button type="button" class="row-del" title="Remove this row" aria-label="Remove row">×</button></div></td>';
+const NOTE_HTML =
+  '<td colspan="7"><textarea class="f-note" rows="1" placeholder="Note for the item above…"></textarea>' +
+  '<div class="row-tools no-print"><button type="button" class="row-del" title="Remove this note" aria-label="Remove note">×</button></div></td>';
+
+const rowEl = row => el.rows.querySelector(`tr[data-id="${row.id}"]`);
+const noteEl = row => el.rows.querySelector(`tr[data-note="${row.id}"]`);
+const field = (tr, name) => tr.querySelector('.f-' + name);
+
+// ---- notes: a free-text line under an item
+function appendNoteEl(row, tr) {
+  const nr = document.createElement('tr');
+  nr.className = 'note-row';
+  nr.dataset.note = row.id;
+  nr.innerHTML = NOTE_HTML;
+  tr.after(nr);
+  tr.classList.add('has-note');
+  const ta = nr.querySelector('.f-note');
+  ta.value = row.note || '';
+  ta.addEventListener('input', () => { row.note = ta.value; autosize(ta); paintNote(nr, row); persist(); });
+  nr.querySelector('.row-del').addEventListener('click', () => removeNote(row));
+  paintNote(nr, row);
+  autosize(ta);
+  return nr;
+}
+const paintNote = (nr, row) => nr.classList.toggle('is-empty', !(row.note || '').trim());
+function addNote(row) {
+  if (row.note == null) {
+    row.note = '';
+    appendNoteEl(row, rowEl(row));
+    persist();
+  }
+  noteEl(row).querySelector('.f-note').focus();
+}
+function removeNote(row) {
+  row.note = null;
+  const nr = noteEl(row);
+  if (nr) nr.remove();
+  const tr = rowEl(row);
+  if (tr) tr.classList.remove('has-note');
+  persist();
+}
+
+function paintRow(tr, row, force) {
+  setVal(field(tr, 'desc'), row.desc, force);
+  autosize(field(tr, 'desc'));
+  setVal(field(tr, 'cat'), row.cat, force);
+  autosize(field(tr, 'cat'));
+  setVal(field(tr, 'size'), row.size, force);
+  autosize(field(tr, 'size'));
+  showNum(field(tr, 'list'), row.list, money, force);
+  showNum(field(tr, 'special'), row.special, money, force);
+  showNum(field(tr, 'qty'), row.qty, plain, force);
+  field(tr, 'sub').textContent = money(rowSubtotal(row));
+  tr.classList.toggle('is-empty', !row.desc.trim() && !row.cat.trim() && row.list == null);
+  tr.classList.toggle('manual-price', row.specialManual);
+}
+
+function appendRowEl(row) {
+  const tr = document.createElement('tr');
+  tr.dataset.id = row.id;
+  tr.innerHTML = ROW_HTML;
+  el.rows.appendChild(tr);
+  const desc = field(tr, 'desc'), cat = field(tr, 'cat');
+
+  desc.addEventListener('input', () => { row.desc = desc.value; paintRow(tr, row); changed(); queueSearch(row, desc); });
+  cat.addEventListener('input', () => { row.cat = cat.value; paintRow(tr, row); changed(); queueSearch(row, cat); });
+  for (const input of [desc, cat]) {
+    input.addEventListener('keydown', e => onSearchKey(e, input));
+    input.addEventListener('blur', () => setTimeout(() => {
+      if (S.input === input && document.activeElement !== input) closeDropdown();
+    }, 150));
+  }
+  field(tr, 'size').addEventListener('input', e => { row.size = e.target.value; paintRow(tr, row); changed(); });
+  bindNumber(field(tr, 'list'), () => row.list, v => {
+    row.list = v;
+    if (!row.specialManual) row.special = discounted(v);
+    paintRow(tr, row); changed();
+  }, money);
+  bindNumber(field(tr, 'special'), () => row.special, v => {
+    if (v == null) { row.specialManual = false; row.special = discounted(row.list); }
+    else { row.specialManual = true; row.special = v; }
+    paintRow(tr, row); changed();
+  }, money);
+  bindNumber(field(tr, 'qty'), () => row.qty, v => {
+    row.qty = v == null ? null : Math.max(0, Math.round(v));
+    paintRow(tr, row); changed();
+  }, plain);
+  tr.querySelector('.row-del').addEventListener('click', () => removeRow(row));
+  tr.querySelector('.note-add').addEventListener('click', () => addNote(row));
+
+  paintRow(tr, row, true);
+  if (row.note != null) appendNoteEl(row, tr);
+  return tr;
+}
+
+function renderRows() {
+  el.rows.textContent = '';
+  state.rows.forEach(appendRowEl);
+}
+function addRow(focus) {
+  const row = blankRow();
+  state.rows.push(row);
+  const tr = appendRowEl(row);
+  if (focus) field(tr, 'desc').focus();
+  changed();
+}
+function removeRow(row) {
+  if (S.row === row) closeDropdown();
+  removeNote(row);
+  if (state.rows.length === 1) {
+    Object.assign(row, blankRow(), { id: row.id });
+    paintRow(rowEl(row), row, true);
+  } else {
+    state.rows = state.rows.filter(r => r !== row);
+    rowEl(row).remove();
+  }
+  changed();
+}
+
+// ---------------------------------------------------------------- refresh
+function mirror(target, text) {
+  target.textContent = '';
+  for (const line of text.split('\n')) {
+    const div = document.createElement('div');
+    div.className = 'line';
+    for (const part of line.split(/(\S+@\S+\.[A-Za-z]{2,})/)) {
+      if (/^\S+@\S+\.[A-Za-z]{2,}$/.test(part)) {
+        const a = document.createElement('a');
+        a.href = 'mailto:' + part;
+        a.textContent = part;
+        div.append(a);
+      } else if (part) {
+        div.append(part);
+      }
+    }
+    target.append(div);
+  }
+}
+
+function changed() {
+  const t = totals();
+  el.tSub.textContent = money(t.sub);
+  el.tTax.textContent = money(t.tax);
+  el.tTotal.textContent = money(t.total);
+  showNum(el.other, state.other, money);
+  showNum(el.taxRate, state.taxRate, pct);
+
+  if (!state.quoteNoManual) state.quoteNo = autoQuoteNo();
+  if (!state.pdfNameManual) state.pdfName = autoPdfName();
+  setVal(el.quoteNo, state.quoteNo);
+  setVal(el.pdfName, state.pdfName);
+  el.dateText.textContent = fmtShort(state.date);
+  el.validText.textContent = fmtShort(state.validUntil);
+  document.title = fileSafe(state.pdfName) || 'GeneBio Quotation';
+
+  mirror(el.billPrint, state.billTo);
+  mirror(el.shipPrint, state.shipTo);
+  persist();
+}
+
+function renderAll() {
+  el.initials.value = settings.initials;
+  el.region.value = settings.region;
+  el.discount.value = settings.discount ? settings.discount : '';
+  el.terms.innerHTML = settings.terms;
+  el.termsTitle.textContent = settings.termsTitle;
+  el.date.value = state.date;
+  el.valid.value = state.validUntil;
+  el.quoteNo.value = state.quoteNo;
+  el.pdfName.value = state.pdfName;
+  el.billTo.value = state.billTo;
+  el.shipTo.value = state.shipTo;
+  autosize(el.billTo);
+  autosize(el.shipTo);
+  renderRows();
+  changed();
+}
+
+// ---------------------------------------------------------------- quote-level inputs
+el.initials.addEventListener('input', () => { settings.initials = el.initials.value.trim().toUpperCase(); saveSettings(); changed(); });
+el.region.addEventListener('input', () => { settings.region = el.region.value; saveSettings(); changed(); });
+el.discount.addEventListener('input', () => {
+  settings.discount = Math.min(100, Math.max(0, parseNum(el.discount.value) || 0));
+  saveSettings();
+  for (const row of state.rows) {
+    if (!row.specialManual && row.list != null) { row.special = discounted(row.list); paintRow(rowEl(row), row); }
+  }
+  changed();
+});
+el.pdfName.addEventListener('input', () => {
+  state.pdfName = el.pdfName.value;
+  state.pdfNameManual = el.pdfName.value.trim() !== '';
+  changed();
+});
+el.pdfName.addEventListener('blur', changed);
+el.quoteNo.addEventListener('input', () => {
+  state.quoteNo = el.quoteNo.value;
+  state.quoteNoManual = el.quoteNo.value.trim() !== '' && el.quoteNo.value !== autoQuoteNo();
+  changed();
+});
+el.quoteNo.addEventListener('blur', changed);
+
+for (const cell of document.querySelectorAll('.date-cell')) {
+  cell.addEventListener('click', () => { try { cell.querySelector('input').showPicker(); } catch { /* older browser: the input itself takes the click */ } });
+}
+el.date.addEventListener('change', () => {
+  state.date = el.date.value || todayISO();
+  if (!state.validManual) { state.validUntil = addMonth(state.date); el.valid.value = state.validUntil; }
+  changed();
+});
+el.valid.addEventListener('change', () => {
+  state.validUntil = el.valid.value || addMonth(state.date);
+  state.validManual = !!el.valid.value;
+  el.valid.value = state.validUntil;
+  changed();
+});
+
+el.billTo.addEventListener('input', () => { state.billTo = el.billTo.value; autosize(el.billTo); changed(); });
+el.shipTo.addEventListener('input', () => { state.shipTo = el.shipTo.value; autosize(el.shipTo); changed(); });
+el.sameAs.addEventListener('click', () => {
+  state.shipTo = state.billTo;
+  el.shipTo.value = state.shipTo;
+  autosize(el.shipTo);
+  changed();
+});
+
+el.terms.addEventListener('input', () => { settings.terms = el.terms.innerHTML; saveSettings(); });
+el.termsTitle.addEventListener('input', () => { settings.termsTitle = el.termsTitle.textContent; saveSettings(); });
+el.termsTitle.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.termsTitle.blur(); } });
+el.termsTitle.addEventListener('paste', e => {
+  e.preventDefault();
+  document.execCommand('insertText', false, e.clipboardData.getData('text/plain').replace(/\s+/g, ' '));
+});
+el.terms.addEventListener('paste', e => {
+  e.preventDefault();
+  document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+});
+
+bindNumber(el.other, () => state.other, v => { state.other = v; changed(); }, money);
+bindNumber(el.taxRate, () => state.taxRate, v => {
+  state.taxRate = v;
+  if (v != null) { settings.taxRate = v; settings.taxRateSet = true; saveSettings(); }
+  changed();
+}, pct);
+
+el.addRow.addEventListener('click', () => addRow(true));
+el.newQuote.addEventListener('click', () => {
+  if (!confirm('Start a new quote? This clears the current one.')) return;
+  closeDropdown();
+  state = freshQuote();
+  renderAll();
+});
+el.print.addEventListener('click', () => { closeDropdown(); changed(); window.print(); });
+window.addEventListener('beforeprint', () => {
+  closeDropdown();
+  document.querySelectorAll('.items textarea').forEach(autosize);
+});
+
+// ---------------------------------------------------------------- GeneBio product search
+// Works only when this page is served from genebiosystems.com: the store's search
+// does not answer pages on other websites.
+const S = { input: null, row: null, timer: 0, token: 0, results: null, items: [], sel: -1, selKey: null, status: '', pickOnLoad: false };
+const suggestCache = new Map();
+const productCache = new Map();
+
+async function getJSON(url) {
+  for (let attempt = 0; ; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
+    } catch {
+      throw Object.assign(new Error('network'), { kind: 'network' });
+    }
+    if (res.status === 429 && attempt === 0) {
+      const wait = Math.min(10, Number(res.headers.get('Retry-After')) || 2);
+      S.status = `GeneBio's site asked for a pause. Trying again in ${wait} s…`;
+      renderDropdown();
+      await sleep(wait * 1000);
+      S.status = '';
+      continue;
+    }
+    if (!res.ok) throw Object.assign(new Error('HTTP ' + res.status), { kind: 'http', status: res.status });
+    return res.json();
+  }
+}
+
+function suggest(q) {
+  const key = q.toLowerCase();
+  if (!suggestCache.has(key)) {
+    const params = new URLSearchParams({
+      q,
+      'resources[type]': 'product',
+      'resources[limit]': '10',
+      'resources[options][unavailable_products]': 'last',
+      'resources[options][fields]': 'title,variants.sku,variants.title,vendor,product_type,tag',
+    });
+    const p = getJSON('/search/suggest.json?' + params).then(j =>
+      ((j.resources && j.resources.results && j.resources.results.products) || []).map(x => ({
+        handle: x.handle,
+        title: x.title,
+        matched: (x.variants || []).length,
+        priceMin: parseNum(x.price_min),
+        priceMax: parseNum(x.price_max),
+      })));
+    p.catch(() => suggestCache.delete(key));
+    suggestCache.set(key, p);
+  }
+  return suggestCache.get(key);
+}
+
+function productDetails(handle) {
+  if (!productCache.has(handle)) {
+    const p = getJSON('/products/' + encodeURIComponent(handle) + '.js');
+    p.catch(() => productCache.delete(handle));
+    productCache.set(handle, p);
+  }
+  return productCache.get(handle);
+}
+
+const norm = s => String(s || '').trim().toUpperCase();
+const looksLikeCatNo = q => !/\s/.test(q) && /\d/.test(q);
+const sizeLabel = v => (v.title === 'Default Title' ? '' : v.title);
+function listPrice(v) {
+  const price = v.price / 100;
+  const compare = v.compare_at_price ? v.compare_at_price / 100 : 0;
+  return round2(compare > price ? compare : price);
+}
+const priceRange = p => p.priceMin == null ? '' :
+  (p.priceMax != null && p.priceMax !== p.priceMin ? `${money(p.priceMin)} – ${money(p.priceMax)}` : money(p.priceMin));
+
+function queueSearch(row, input) {
+  clearTimeout(S.timer);
+  S.timer = 0;
+  const q = input.value.replace(/\s+/g, ' ').trim();
+  if (q.length < MIN_SEARCH_CHARS) { closeDropdown(); return; }
+  S.row = row;
+  S.input = input;
+  S.timer = setTimeout(() => { S.timer = 0; runSearch(q); }, SEARCH_DELAY_MS);
+}
+
+async function runSearch(q) {
+  const token = ++S.token;
+  S.results = null;
+  S.status = 'Searching GeneBio…';
+  S.selKey = null;
+  renderDropdown();
+  try {
+    const products = await suggest(q);
+    if (token !== S.token) return;
+    const details = new Map();
+    const expanded = new Set();
+    let exact = null;
+    if (looksLikeCatNo(q)) {
+      // Search results don't include catalogue numbers, so check the sizes of the
+      // products whose sizes matched (normally just one).
+      const withMatch = products.filter(p => p.matched > 0);
+      const toCheck = (withMatch.length ? withMatch : products).slice(0, 3);
+      for (const p of toCheck) {
+        const d = await productDetails(p.handle);
+        if (token !== S.token) return;
+        details.set(p.handle, d);
+        const v = d.variants.find(x => norm(x.sku) === norm(q));
+        if (v) { expanded.add(p.handle); if (!exact) exact = { handle: p.handle, variantId: v.id }; }
+        else if (d.variants.some(x => norm(x.sku).startsWith(norm(q)))) expanded.add(p.handle);
+      }
+    }
+    S.status = '';
+    S.results = { q, products, details, expanded, exact };
+    if (S.pickOnLoad && exact) {
+      S.pickOnLoad = false;
+      fill(S.row, details.get(exact.handle), details.get(exact.handle).variants.find(v => v.id === exact.variantId));
+      return;
+    }
+    S.pickOnLoad = false;
+    renderDropdown();
+  } catch (e) {
+    if (token === S.token) { S.pickOnLoad = false; showError(e); }
+  }
+}
+
+function showError(e, forProduct) {
+  if (e.kind === 'network') {
+    S.status = "Can't reach GeneBio's product search from here.";
+    el.banner.hidden = false;
+  } else if (e.status === 429) {
+    S.status = "GeneBio's site is getting too many searches. Wait a few seconds, then type again.";
+  } else if (e.status === 404 && forProduct) {
+    S.status = 'That product is no longer on the website.';
+  } else {
+    S.status = `Search didn't work (${e.message}). Try again in a moment.`;
+  }
+  renderDropdown();
+}
+
+function buildItems() {
+  const r = S.results;
+  const items = [];
+  if (!r) return items;
+  const products = r.products.slice();
+  if (r.exact) products.sort((a, b) => (b.handle === r.exact.handle) - (a.handle === r.exact.handle));
+  for (const p of products) {
+    items.push({ kind: 'product', key: 'p:' + p.handle, p });
+    if (!r.expanded.has(p.handle)) continue;
+    const d = r.details.get(p.handle);
+    if (!d) { items.push({ kind: 'loading', key: 'l:' + p.handle }); continue; }
+    for (const v of d.variants) {
+      items.push({ kind: 'variant', key: 'v:' + v.id, p, d, v, exact: !!(r.exact && r.exact.variantId === v.id) });
+    }
+  }
+  return items;
+}
+
+function span(cls, text) { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; }
+function div(cls, text) { const d = document.createElement('div'); d.className = cls; if (text) d.textContent = text; return d; }
+
+function renderDropdown() {
+  if (!S.input) return;
+  const dd = el.dd;
+  dd.textContent = '';
+  S.items = buildItems();
+
+  // pick the highlighted entry: keep the previous one, else the exact match, else the first
+  let sel = S.items.findIndex(it => it.key === S.selKey);
+  if (sel < 0) sel = S.items.findIndex(it => it.exact);
+  if (sel < 0) sel = S.items.findIndex(it => it.kind !== 'loading');
+  S.sel = sel;
+  S.selKey = sel >= 0 ? S.items[sel].key : null;
+
+  if (S.status) dd.append(div('dd-status', S.status));
+  if (S.results && !S.results.products.length) dd.append(div('dd-status', `No products found for “${S.results.q}”.`));
+  S.items.forEach((it, i) => {
+    let node;
+    if (it.kind === 'product') {
+      node = div('dd-item dd-product');
+      node.append(span('dd-title', it.p.title), span('dd-meta', priceRange(it.p)));
+    } else if (it.kind === 'variant') {
+      node = div('dd-item dd-variant');
+      node.append(span('dd-size', sizeLabel(it.v) || 'Single size'), span('dd-sku', it.v.sku || '—'));
+      if (it.exact) node.append(span('dd-tag', '✓ exact match'));
+      node.append(span('dd-price', money(listPrice(it.v))));
+    } else {
+      node = div('dd-status', 'Loading sizes…');
+    }
+    if (it.kind !== 'loading') node.dataset.index = i;
+    if (i === S.sel) node.classList.add('sel');
+    dd.append(node);
+  });
+  if (!dd.childNodes.length) { dd.hidden = true; return; }
+  dd.hidden = false;
+  positionDropdown();
+  const selNode = dd.querySelector('.sel');
+  if (selNode) selNode.scrollIntoView({ block: 'nearest' });
+}
+
+function positionDropdown() {
+  if (el.dd.hidden || !S.input) return;
+  const r = S.input.getBoundingClientRect();
+  const width = Math.max(r.width, 480);
+  const maxLeft = window.scrollX + document.documentElement.clientWidth - width - 8;
+  el.dd.style.width = width + 'px';
+  el.dd.style.left = Math.max(8, Math.min(r.left + window.scrollX, maxLeft)) + 'px';
+  el.dd.style.top = (r.bottom + window.scrollY + 2) + 'px';
+}
+window.addEventListener('resize', positionDropdown);
+window.addEventListener('scroll', positionDropdown, { passive: true });
+
+function closeDropdown() {
+  clearTimeout(S.timer);
+  S.timer = 0;
+  S.token++;
+  S.results = null;
+  S.items = [];
+  S.sel = -1;
+  S.selKey = null;
+  S.status = '';
+  S.pickOnLoad = false;
+  el.dd.hidden = true;
+  el.dd.textContent = '';
+}
+
+function moveSel(step) {
+  if (!S.items.length) return;
+  let i = S.sel;
+  for (let n = 0; n < S.items.length; n++) {
+    i = (i + step + S.items.length) % S.items.length;
+    if (S.items[i].kind !== 'loading') break;
+  }
+  S.selKey = S.items[i].key;
+  renderDropdown();
+}
+
+async function activate(i) {
+  const it = S.items[i];
+  if (!it) return;
+  if (it.kind === 'variant') { fill(S.row, it.d, it.v); return; }
+  if (it.kind !== 'product') return;
+  const r = S.results;
+  const handle = it.p.handle;
+  S.selKey = it.key;
+  if (r.expanded.has(handle) && r.details.has(handle)) {   // second click folds the sizes away
+    r.expanded.delete(handle);
+    renderDropdown();
+    return;
+  }
+  r.expanded.add(handle);
+  renderDropdown();
+  try {
+    const d = await productDetails(handle);
+    if (S.results !== r) return;
+    r.details.set(handle, d);
+    if (d.variants.length === 1) { fill(S.row, d, d.variants[0]); return; }
+    S.selKey = 'v:' + d.variants[0].id;
+    renderDropdown();
+  } catch (e) {
+    if (S.results !== r) return;
+    r.expanded.delete(handle);
+    showError(e, true);
+  }
+}
+
+function onSearchKey(e, input) {
+  if (e.key === 'Enter' && !e.shiftKey) e.preventDefault();   // search boxes stay one line (text still wraps)
+  if (S.input !== input) return;
+  if (e.key === 'Enter') {
+    if (S.timer || (S.status && !S.results)) {
+      // typed a catalogue number and hit Enter before results arrived: fill it as soon as it's found
+      e.preventDefault();
+      S.pickOnLoad = true;
+      if (S.timer) { clearTimeout(S.timer); S.timer = 0; runSearch(input.value.replace(/\s+/g, ' ').trim()).then(() => {}); }
+      return;
+    }
+    if (!el.dd.hidden && S.sel >= 0) { e.preventDefault(); activate(S.sel); }
+    return;
+  }
+  if (el.dd.hidden) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); moveSel(e.key === 'ArrowDown' ? 1 : -1); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeDropdown(); }
+}
+
+el.dd.addEventListener('mousedown', e => e.preventDefault());   // keep the cursor in the search box
+el.dd.addEventListener('click', e => {
+  const node = e.target.closest('[data-index]');
+  if (node) activate(Number(node.dataset.index));
+});
+
+function fill(row, product, variant) {
+  if (!row || !rowEl(row)) return;
+  row.desc = product.title;
+  row.cat = variant.sku || '';
+  row.size = sizeLabel(variant);
+  row.list = listPrice(variant);
+  row.specialManual = false;
+  row.special = discounted(row.list);
+  if (!row.qty) row.qty = 1;
+  closeDropdown();
+  const tr = rowEl(row);
+  paintRow(tr, row, true);
+  if (state.rows[state.rows.length - 1] === row) addRow(false);
+  changed();
+  field(tr, 'qty').focus();
+}
+
+// ---------------------------------------------------------------- start
+if (location.protocol === 'file:') el.banner.hidden = false;
+renderAll();
+})();
+</script>
+</body>
+</html>
