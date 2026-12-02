@@ -22,4 +22,4 @@ genebiosystems.com and lays out the quote like the usual Excel quotation.
 - The catalogue is huge (~2,580 product sitemaps), so no full download.
 
 ## Rebuild
-`python3 build.py` after editing `src/`. Send Joshua everything in `dist/`. `test-in-browser.txt` is console code that turns a genebiosystems.com tab into the page (live search, no admin login needed); verified on the live site 2026-12-01. To test it from here use `browser_run_code_unsafe` + `page.addScriptTag({path})`: fetching it from a localhost server trips Firefox's local-network permission prompt and hangs.
+`python3 build.py` after editing `src/`, then commit and push (`dist/` is committed so Joshua can grab the files from GitHub). `test-in-browser.txt` is console code that turns a genebiosystems.com tab into the page (live search, no admin login needed); verified on the live site 2026-12-01. To test it from here use `browser_run_code_unsafe` + `page.addScriptTag({path})`: fetching it from a localhost server trips Firefox's local-network permission prompt and hangs.
